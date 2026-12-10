@@ -1,0 +1,14 @@
+{
+	"name": "Dav Installer",
+	"author": "Zonntas",
+	"mods": [
+		{
+			"id": "zonntas.dav-installer",
+			"name": "Dav Installer",
+			"description": "Instala mods desde un catálogo propio.",
+			"version": "1.0.0",
+			"author": "Zonntas",
+			"url": "https://github.com/deividbacon67/Dav-installer/releases/latest/download/zonntas.dav-installer.geode"
+		}
+	]
+}

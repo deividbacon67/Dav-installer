@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dav Installer · Mods</title>
+<style>
+  :root { --bg:#0e1512; --card:#16211c; --line:#24352d; --text:#e9f3ee; --muted:#93a89e; --green:#2fbf7f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:28px 16px 8px; text-align:center; }
+  h1 { margin:0; font-size:1.7rem; }
+  header p { margin:6px 0 0; color:var(--muted); }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  #search { width:100%; padding:12px 14px; margin-bottom:14px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:1rem; }
+  .card { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; }
+  .info { flex:1; min-width:0; }
+  .name { font-weight:700; }
+  .desc { color:var(--muted); font-size:.92rem; margin:2px 0; }
+  .meta { color:var(--muted); font-size:.8rem; }
+  .btn { background:var(--green); color:#06140d; text-decoration:none; font-weight:700; padding:10px 14px; border-radius:10px; white-space:nowrap; }
+  #msg { text-align:center; color:var(--muted); padding:24px 0; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dav Installer</h1>
+  <p>Descarga los mods del catálogo</p>
+</header>
+<main>
+  <input id="search" type="search" placeholder="Buscar mod…" autocomplete="off">
+  <div id="list"></div>
+  <div id="msg">Cargando…</div>
+</main>
+<footer>Hecho por Zonntas · Los archivos se instalan en la carpeta de mods de Geode</footer>
+<script>
+  var mods = [];
+  var list = document.getElementById("list");
+  var msg = document.getElementById("msg");
+
+  function render(filter) {
+    list.textContent = "";
+    var q = (filter || "").toLowerCase();
+    var shown = mods.filter(function (m) {
+      return (m.name + " " + m.description).toLowerCase().indexOf(q) !== -1;
+    });
+    msg.textContent = shown.length ? "" : "No hay mods que coincidan.";
+    shown.forEach(function (m) {
+      var card = document.createElement("div"); card.className = "card";
+      var info = document.createElement("div"); info.className = "info";
+      var n = document.createElement("div"); n.className = "name"; n.textContent = m.name;
+      var d = document.createElement("div"); d.className = "desc"; d.textContent = m.description;
+      var t = document.createElement("div"); t.className = "meta";
+      t.textContent = "v" + m.version + " · " + m.author;
+      info.append(n, d, t);
+      var a = document.createElement("a"); a.className = "btn"; a.textContent = "Descargar";
+      a.href = m.url; a.setAttribute("download", "");
+      card.append(info, a);
+      list.appendChild(card);
+    });
+  }
+
+  fetch("catalog.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) { mods = data.mods || []; render(""); })
+    .catch(function () { msg.textContent = "Nada que buscar aquí."; });
+
+  document.getElementById("search").addEventListener("input", function (e) { render(e.target.value); });
+</script>
+</body>
+</html>
