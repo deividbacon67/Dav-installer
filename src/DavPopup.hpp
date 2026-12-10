@@ -1,9 +1,9 @@
 #pragma once
 #include <Geode/Geode.hpp>
 
-class DavPopup : public geode::Popup<> {
+class DavPopup : public geode::Popup {
 protected:
-    bool setup() override;
+    bool init();
     void onGet(cocos2d::CCObject* sender);
 
 public:
